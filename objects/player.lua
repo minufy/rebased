@@ -18,12 +18,16 @@ function Player.new(data)
 
     Timer(self)
 
-    self.cam_x = math.round(self.x+self.w/2)
-    self.cam_y = math.round(self.y+self.h/2)
+    self:update_cam()
     Camera:offset(Res.w/2, Res.h/2)
-    Camera:set(self.cam_x, self.cam_y)
     Camera:snap_back()
     return self
+end
+
+function Player:update_cam()
+    self.cam_x = math.round(self.x+self.w/2)
+    self.cam_y = math.round(self.y+self.h/2)
+    Camera:set(self.cam_x, self.cam_y)
 end
 
 function Player:update(dt)
@@ -31,10 +35,7 @@ function Player:update(dt)
     self:update_collision(dt)
     self:update_draw(dt)
     self:update_movement(dt)
-
-    self.cam_x = math.round(self.x+self.w/2)
-    self.cam_y = math.round(self.y+self.h/2)
-    Camera:set(self.cam_x, self.cam_y)
+    self:update_cam()
 end
 
 function Player:draw()
