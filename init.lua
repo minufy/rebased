@@ -21,7 +21,7 @@ return function ()
     Camera.shake_damp = 0.3
 
     COLORS = {
-        bg = Color.hex("#3C5D8D"),
+        bg = Color.hex("#2e304f"),
     }
 
     TILE_SIZE = 16
