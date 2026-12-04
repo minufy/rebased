@@ -125,7 +125,6 @@ return function (Player)
     function Player:jump()
         if self.falling <= falling then
             self.vy = -jump_force
-            Audio.play("jump")
             self.draw_bounce = draw_bounce
             self.falling = 999
             self.jump_buffer = 999

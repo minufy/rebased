@@ -14,7 +14,7 @@ return function ()
     Input.down = Input.new({"down", "s"})
     Input.jump = Input.new({"space", "up", "w"})
 
-    Audio.new("jump")
+    Audio.new("fade", 0.2)
 
     Camera.x_damp = 0.1
     Camera.y_damp = 0.1
