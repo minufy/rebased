@@ -11,6 +11,7 @@ require("rebase.physics")
 require("rebase.res")
 require("rebase.shaders")
 require("rebase.smooth")
+require("rebase.spring")
 require("rebase.timer")
 require("rebase.utils")
 

@@ -37,7 +37,6 @@ function Player:update(dt)
     self:update_draw(dt)
     self:update_movement(dt)
     self:update_cam()
-    self.keyframe:update(dt)
 end
 
 function Player:draw()
