@@ -7,6 +7,7 @@ require("objects.player.collision")(Player)
 
 function Player.new(data)
     local self = setmetatable({}, Player)
+
     self.x = data.x-data.originX
     self.y = data.y-data.originY
     self.w = Image.player_idle1:getWidth()
@@ -36,6 +37,7 @@ function Player:update(dt)
     self:update_draw(dt)
     self:update_movement(dt)
     self:update_cam()
+    self.keyframe:update(dt)
 end
 
 function Player:draw()

@@ -6,16 +6,16 @@ local keyframe = Keyframe.new(SM)
 local function create_fade(fade)
     keyframe:clear()
 
-    keyframe:add({time = 0, values = {fade_x = -Res.w}, cb = function ()
+    keyframe:add(0, {fade_x = -Res.w}, {cb = function ()
         Audio.play("fade")
     end})
 
-    keyframe:add({time = FADE_TIME, values = {fade_x = 0}, ease = Ease.out, cb = function ()
+    keyframe:add(FADE_TIME, {fade_x = 0}, {ease = Ease.out, cb = function ()
         fade()
         Audio.play("fade")
     end})
 
-    keyframe:add({time = FADE_TIME*2, values = {fade_x = Res.w}, ease = Ease.out})
+    keyframe:add(FADE_TIME*2, {fade_x = Res.w}, {ease = Ease.out})
 end
 
 function SM:init()
