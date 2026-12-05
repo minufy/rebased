@@ -1,5 +1,3 @@
-local bounce_damp = 0.15
-
 Animation.new("player_idle", 1, 2, 40)
 Animation.new("player_walk", 1, 2, 10)
 Animation.new("player_jump", 1, 1, 0)
@@ -8,6 +6,7 @@ return function (Player)
     function Player:init_draw()
         self.flip = 1
         self.anim_state = "idle"
+        self.draw_bounce = 0
     end
 
     function Player:update_draw(dt)
@@ -23,13 +22,11 @@ return function (Player)
         if flip ~= 0 then
             self.flip = flip
         end
-
-        self.draw_bounce = self.draw_bounce-self.draw_bounce*Damp(dt, bounce_damp)
     end
 
     function Player:draw_draw()
-        local sx = 1-self.draw_bounce
-        local sy = 1+self.draw_bounce
+        local sx = 1-self.spring_draw_bounce
+        local sy = 1+self.spring_draw_bounce
         love.graphics.draw(Animation.get_frame("player_"..self.anim_state), self.x+self.w/2, self.y+self.h, 0, sx*self.flip, sy, self.w/2, self.h)
     end
 end

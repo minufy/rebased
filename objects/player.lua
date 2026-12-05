@@ -19,6 +19,13 @@ function Player.new(data)
 
     Timer(self)
 
+    Spring(self, {
+        draw_bounce = {
+            damp = 0.35,
+            freq = 0.05,
+        },
+    })
+
     self:update_cam()
     Camera:offset(Res.w/2, Res.h/2)
     Camera:snap_back()
@@ -36,6 +43,7 @@ function Player:update(dt)
     self:update_collision(dt)
     self:update_draw(dt)
     self:update_movement(dt)
+    self:update_spring(dt)
     self:update_cam()
 end
 

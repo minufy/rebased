@@ -18,8 +18,6 @@ return function (Player)
         self.falling = 999
         self.jump_buffer = 999
         self.speed = speed
-
-        self.draw_bounce = 0
     end
 
     function Player:col_x(other)
@@ -30,7 +28,7 @@ return function (Player)
         Physics.solve_y(self, self.vy, other)
         if self.vy > 0 then
             if self.falling > falling then
-                self.draw_bounce = -draw_bounce
+                self.spring_draw_bounce = -draw_bounce
                 for _ = 0, 4 do
                     Game:add(Particle.new(self.x+self.w/2, self.y+self.h, math.random(-12, 12), math.random(-5, 0), math.random(2, 4)))
                 end
@@ -51,7 +49,7 @@ return function (Player)
         end
 
         if self.falling < falling and Input.down.down then
-            self.draw_bounce = -draw_bounce
+            self.spring_draw_bounce = -draw_bounce
             ix = 0
             self.vx = 0
         end
@@ -125,7 +123,7 @@ return function (Player)
     function Player:jump()
         if self.falling <= falling then
             self.vy = -jump_force
-            self.draw_bounce = draw_bounce
+            self.spring_draw_bounce = draw_bounce
             self.falling = 999
             self.jump_buffer = 999
             for _ = 0, 4 do
