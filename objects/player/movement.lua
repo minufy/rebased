@@ -9,6 +9,7 @@ local dec_damp = 0.25
 local falling = 7
 local jump_buffer = 10
 local draw_bounce = 0.5
+local jump_draw_bounce = 0.3
 local walk_particle_time = 8
 
 return function (Player)
@@ -123,7 +124,7 @@ return function (Player)
     function Player:jump()
         if self.falling <= falling then
             self.vy = -jump_force
-            self.spring_draw_bounce = draw_bounce
+            self.spring_draw_bounce = jump_draw_bounce
             self.falling = 999
             self.jump_buffer = 999
             for _ = 0, 4 do
