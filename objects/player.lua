@@ -21,8 +21,8 @@ function Player.new(data)
 
     Spring(self, {
         draw_bounce = {
-            damp = 0.35,
-            freq = 0.05,
+            damp = 0.4,
+            freq = 0.06,
         },
     })
 
