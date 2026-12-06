@@ -1,20 +1,4 @@
--- load rebase modules
-require("rebase.animation")
-require("rebase.audio")
-require("rebase.camera")
-require("rebase.image")
-require("rebase.input")
-require("rebase.keyframe")
-require("rebase.level")
-require("rebase.log")
-require("rebase.physics")
-require("rebase.res")
-require("rebase.shaders")
-require("rebase.smooth")
-require("rebase.spring")
-require("rebase.timer")
-require("rebase.utils")
-
+require("rebase.init")()
 require("scenes.sm")
 
 local debug_font
