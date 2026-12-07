@@ -31,7 +31,7 @@ function love.draw()
     Log:draw()
     if CONSOLE then
         love.graphics.setFont(debug_font)
-        love.graphics.print(tostring(love.timer.getFPS()), 0, Log.smooth_h)
+        love.graphics.print(tostring(love.timer.getFPS()), 0, Log.spring_h)
     end
 end
 
