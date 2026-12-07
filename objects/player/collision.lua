@@ -7,7 +7,7 @@ return function (Player)
     end
 
     function Player:update_collision(dt)
-        Game:dist(self, FILTERS.spike, self.col_spike, dists.spike)
+        Game:dist(self, FILTERS.spike, dists.spike, self.col_spike)
         if self.y >= Game.level_h then
             self:die()
         end

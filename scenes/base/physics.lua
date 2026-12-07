@@ -1,9 +1,9 @@
 return function (Scene)
-    function Scene:col(object, group_names, cb)
+    function Scene:col(object, group_names, cb, s)
         for _, group_name in ipairs(group_names) do
             local group = self.objects[group_name]
             if group ~= nil then
-                local result = Physics.col(object, group, cb)
+                local result = Physics.col(object, group, cb, s)
                 if result then
                     return result
                 end
@@ -12,11 +12,11 @@ return function (Scene)
         return false
     end
 
-    function Scene:dist(object, group_names, cb, radius)
+    function Scene:dist(object, group_names, radius, cb, s)
         for _, group_name in ipairs(group_names) do
             local group = self.objects[group_name]
             if group ~= nil then
-                local result = Physics.dist(object, group, cb, radius)
+                local result = Physics.dist(object, group, radius, cb, s)
                 if result then
                     return result
                 end
