@@ -83,9 +83,7 @@ return function (Player)
 
     function Player:move_y(dt)
         self.vy = self.vy+gravity*dt
-        if self.vy >= max_vy then
-            self.vy = max_vy
-        end
+        self.vy = math.min(self.vy, max_vy)
         self.y = self.y+self.vy*dt
         Game:col_tiles(self, self.col_y)
         self.falling = self.falling+dt
