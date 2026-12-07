@@ -2,37 +2,25 @@ Tiles = {}
 Tiles.__index = Tiles
 SetType(Tiles, "tiles")
 
-local around_offsets
-
 function Tiles.new(data)
     local self = setmetatable({}, Tiles)
     self.tiles = data.data
     self.cells_x = data.gridCellsX
     self.cells_y = data.gridCellsY
-    around_offsets = {
-        0,
-        -1,
-        1,
-        -self.cells_x,
-        self.cells_x,
-        -self.cells_x+1,
-        self.cells_x-1,
-        -self.cells_x-1,
-        self.cells_x+1,
-    }
     return self
 end
 
-function Tiles:around(x, y)
-    local i = x+y*self.cells_x+1
+function Tiles:around(x, y, w, h)
     local found = {}
-    for _, o in ipairs(around_offsets) do
-        local j = i+o
-        if 1 <= j and j <= #self.tiles then
-            if self.tiles[j] ~= -1 then
-                local ax = (j-1)%self.cells_x
-                local ay = math.floor((j-1)/self.cells_x)
-                table.insert(found, {x = ax*TILE_SIZE, y = ay*TILE_SIZE, w = TILE_SIZE, h = TILE_SIZE})
+    for dy = y-1, y+h+1 do
+        for dx = x-1, x+w+1 do
+            local i = dx+dy*self.cells_x+1
+            if 1 <= i and i <= #self.tiles then
+                if self.tiles[i] ~= -1 then
+                    local ax = (i-1)%self.cells_x
+                    local ay = math.floor((i-1)/self.cells_x)
+                    table.insert(found, {x = ax*TILE_SIZE, y = ay*TILE_SIZE, w = TILE_SIZE, h = TILE_SIZE})
+                end
             end
         end
     end
