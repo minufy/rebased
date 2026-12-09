@@ -27,7 +27,7 @@ return function (Scene)
 
     function Scene:col_tiles(object, cb, layer)
         layer = layer or 1
-        local around = self.objects.tiles[layer]:around(math.round(object.x, TILE_SIZE), math.round(object.y, TILE_SIZE), math.round(object.w, TILE_SIZE), math.round(object.h, TILE_SIZE))
+        local around = self.objects.tiles[layer]:around(math.ceil(object.x/TILE_SIZE), math.ceil(object.y/TILE_SIZE), math.ceil(object.w/TILE_SIZE), math.ceil(object.h/TILE_SIZE))
         if Physics.col(object, around, cb) then
             return true
         end
