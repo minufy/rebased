@@ -5,7 +5,7 @@ local gravity = 0.3
 local jump_force = 5.5
 local jump_cut = 0.6
 local jump_buffer = 10
-local falling = 7
+local falling = 5
 
 local max_vy = 6
 local acc_damp = 0.4
