@@ -1,13 +1,16 @@
 local speed = 2.4
 local air_speed = 2.6
 local gravity = 0.3
+
 local jump_force = 5.5
 local jump_cut = 0.6
+local jump_buffer = 10
+local falling = 7
+
 local max_vy = 6
 local acc_damp = 0.4
 local dec_damp = 0.25
-local falling = 7
-local jump_buffer = 10
+
 local draw_bounce = 0.5
 local jump_draw_bounce = 0.3
 local walk_particle_time = 8
