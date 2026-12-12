@@ -1,8 +1,9 @@
-Decal = {}
-Decal.__index = Decal
+local o = {}
+o.__index = o
+Decal = o
 
-function Decal.new(data)
-    local self = setmetatable({}, Decal)
+function o.new(data)
+    local self = setmetatable({}, o)
     self.texture = data.texture:sub(1, #data.texture-4)
     self.x = data.x
     self.y = data.y
@@ -14,8 +15,8 @@ function Decal.new(data)
     return self
 end
 
-function Decal:draw()
+function o:draw()
     love.graphics.draw(Image[self.texture], self.x, self.y, self.r, 1, 1, self.w/2, self.h/2)
 end
 
-return Decal
+return o

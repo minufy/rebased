@@ -1,10 +1,11 @@
-Spike = {}
-Spike.__index = Spike
+local o = {}
+o.__index = o
+Spike = o
 
 Image.new("spike")
 
-function Spike.new(data)
-    local self = setmetatable({}, Spike)
+function o.new(data)
+    local self = setmetatable({}, o)
     self.r = data.rotation
     self.ox = -math.sin(self.r)*TILE_SIZE/2
     self.oy = math.cos(self.r)*TILE_SIZE/2
@@ -15,9 +16,9 @@ function Spike.new(data)
     return self
 end
 
-function Spike:draw()
+function o:draw()
     love.graphics.draw(Image.spike, self.x-self.ox+TILE_SIZE/2, self.y-self.oy+TILE_SIZE/2, self.r, 1, 1, TILE_SIZE/2, TILE_SIZE/2)
     -- love.graphics.circle("fill", self.x+self.w/2, self.y+self.h/2, TILE_SIZE*0.3)
 end
 
-return Spike
+return o

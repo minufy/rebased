@@ -1,12 +1,13 @@
-Particle = {}
-Particle.__index = Particle
+local o = {}
+o.__index = o
+Particle = o
 
 local move_damp = 0.1
 local size_damp = 0.07
 local size_thresh = 0.5
 
-function Particle.new(x, y, mx, my, size, color)
-    local self = setmetatable({}, Particle)
+function o.new(x, y, mx, my, size, color)
+    local self = setmetatable({}, o)
     self.x = x
     self.y = y
     self.w = size
@@ -20,13 +21,13 @@ function Particle.new(x, y, mx, my, size, color)
     return self
 end
 
-function Particle:draw()
+function o:draw()
     love.graphics.setColor(self.color)
     love.graphics.circle("fill", self.x, self.y, self.size)
     Color.reset()
 end
 
-function Particle:update(dt)
+function o:update(dt)
     self.x = self.x+self.mx*dt
     self.y = self.y+self.my*dt
 
@@ -39,4 +40,4 @@ function Particle:update(dt)
     end
 end
 
-return Particle
+return o

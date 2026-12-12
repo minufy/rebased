@@ -1,5 +1,6 @@
-SparkParticle = {}
-SparkParticle.__index = SparkParticle
+local o = {}
+o.__index = o
+SparkParticle = o
 
 local speed_damp = 0.1
 local size_damp = 0.07
@@ -7,8 +8,8 @@ local size_thresh = 0.5
 local front = 2
 local back = 4
 
-function SparkParticle.new(x, y, angle, speed, size, color)
-    local self = setmetatable({}, SparkParticle)
+function o.new(x, y, angle, speed, size, color)
+    local self = setmetatable({}, o)
     self.x = x
     self.y = y
     self.w = size
@@ -22,7 +23,7 @@ function SparkParticle.new(x, y, angle, speed, size, color)
     return self
 end
 
-function SparkParticle:draw()
+function o:draw()
     love.graphics.setColor(self.color)
     local x = math.cos(self.angle)*self.size*self.speed
     local y = math.sin(self.angle)*self.size*self.speed
@@ -37,7 +38,7 @@ function SparkParticle:draw()
     Color.reset()
 end
 
-function SparkParticle:update(dt)
+function o:update(dt)
     self.x = self.x+math.cos(self.angle)*self.speed*dt
     self.y = self.y+math.sin(self.angle)*self.speed*dt
 
@@ -48,4 +49,4 @@ function SparkParticle:update(dt)
     end
 end
 
-return SparkParticle
+return o

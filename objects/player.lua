@@ -1,12 +1,13 @@
-Player = {}
-Player.__index = Player
+local o = {}
+o.__index = o
+Player = o
 
-require("objects.player.movement")(Player)
-require("objects.player.draw")(Player)
-require("objects.player.collision")(Player)
+require("objects.player.movement")(o)
+require("objects.player.draw")(o)
+require("objects.player.collision")(o)
 
-function Player.new(data)
-    local self = setmetatable({}, Player)
+function o.new(data)
+    local self = setmetatable({}, o)
 
     self.x = data.x-data.originX
     self.y = data.y-data.originY
@@ -32,13 +33,13 @@ function Player.new(data)
     return self
 end
 
-function Player:update_cam()
+function o:update_cam()
     self.cam_x = math.round(self.x+self.w/2)
     self.cam_y = math.round(self.y+self.h/2)
     Camera:set(self.cam_x, self.cam_y)
 end
 
-function Player:update(dt)
+function o:update(dt)
     self:update_timers(dt)
     self:update_collision(dt)
     self:update_draw(dt)
@@ -47,8 +48,8 @@ function Player:update(dt)
     self:update_cam()
 end
 
-function Player:draw()
+function o:draw()
     self:draw_draw()
 end
 
-return Player
+return o

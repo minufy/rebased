@@ -1,16 +1,16 @@
-Tiles = {}
-Tiles.__index = Tiles
-SetType(Tiles, "tiles")
+local o = {}
+o.__index = o
+Tiles = o
 
-function Tiles.new(data)
-    local self = setmetatable({}, Tiles)
+function o.new(data)
+    local self = setmetatable({}, o)
     self.tiles = data.data
     self.cells_x = data.gridCellsX
     self.cells_y = data.gridCellsY
     return self
 end
 
-function Tiles:around(x, y, w, h)
+function o:around(x, y, w, h)
     local found = {}
     for dy = y-1, y+h+1 do
         for dx = x-1, x+w+1 do
@@ -27,7 +27,7 @@ function Tiles:around(x, y, w, h)
     return found
 end
 
-function Tiles:draw()
+function o:draw()
     for i, tile in ipairs(self.tiles) do
         if tile ~= -1 then
             local x = (i-1)%self.cells_x
@@ -39,4 +39,4 @@ function Tiles:draw()
     end
 end
 
-return Tiles
+return o
