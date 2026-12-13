@@ -7,8 +7,8 @@ return function (Player)
     end
 
     function Player:update_collision(dt)
-        Game:dist(self, FILTERS.spike, dists.spike, self.col_spike)
-        if self.y >= Game.level_h then
+        self.world:dist(self, FILTERS.spike, dists.spike, self.col_spike)
+        if self.y >= self.world.level_h then
             self:die()
         end
     end
@@ -19,14 +19,14 @@ return function (Player)
 
     function Player:die()
         for _ = 1, 4 do
-            Game:add(Particle.new(self.x+self.w/2, self.y+self.h/2, math.random(-10, 10), math.random(-10, 10), math.random(6, 12)))
+            self.world:add(Particle.new(self.x+self.w/2, self.y+self.h/2, math.random(-10, 10), math.random(-10, 10), math.random(6, 12)))
         end
         self.remove = true
         Camera:shake(3)
         -- Audio.play("die")
-        Game:after(15, function ()
+        self.world:after(15, function ()
             SM:set_fade(function ()
-                Game:reset()
+                self.world:reset()
             end)
         end)
     end

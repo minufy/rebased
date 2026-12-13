@@ -34,7 +34,7 @@ return function (Player)
             if self.falling > falling then
                 self.spring_draw_bounce = -draw_bounce
                 for _ = 0, 4 do
-                    Game:add(Particle.new(self.x+self.w/2, self.y+self.h, math.random(-12, 12), math.random(-5, 0), math.random(2, 4)))
+                    self.world:add(Particle.new(self.x+self.w/2, self.y+self.h, math.random(-12, 12), math.random(-5, 0), math.random(2, 4)))
                 end
                 -- Audio.play("land")
             end
@@ -70,7 +70,7 @@ return function (Player)
         end
 
         self.x = self.x+self.vx*dt
-        local col_x = Game:col_tiles(self, self.col_x)
+        local col_x = self.world:col_tiles(self, self.col_x)
 
         if col_x then
             self.vx = 0
@@ -78,7 +78,7 @@ return function (Player)
 
         if ix ~= 0 and self.falling <= falling and col_x == false then
             if self:every(walk_particle_time) then
-                Game:add(Particle.new(self.x+self.w/2, self.y+self.h, ix*math.random(0, 10), math.random(-5, 0), math.random(2, 4)))
+                self.world:add(Particle.new(self.x+self.w/2, self.y+self.h, ix*math.random(0, 10), math.random(-5, 0), math.random(2, 4)))
                 -- Audio.play("walk")
             end
         end
@@ -88,7 +88,7 @@ return function (Player)
         self.vy = self.vy+gravity*dt
         self.vy = math.min(self.vy, max_vy)
         self.y = self.y+self.vy*dt
-        Game:col_tiles(self, self.col_y)
+        self.world:col_tiles(self, self.col_y)
         self.falling = self.falling+dt
         self.jump_buffer = self.jump_buffer+dt
 
@@ -129,7 +129,7 @@ return function (Player)
             self.falling = 999
             self.jump_buffer = 999
             for _ = 0, 4 do
-                Game:add(Particle.new(self.x+self.w/2, self.y+self.h, math.random(-15, 15), math.random(-10, 0), math.random(2, 6)))
+                self.world:add(Particle.new(self.x+self.w/2, self.y+self.h, math.random(-15, 15), math.random(-10, 0), math.random(2, 6)))
             end
         end
     end

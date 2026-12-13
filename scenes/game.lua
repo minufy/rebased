@@ -3,6 +3,7 @@ Game = {}
 require("scenes.base.draw")(Game)
 require("scenes.base.physics")(Game)
 require("scenes.base.update")(Game)
+require("scenes.base.world")(Game)
 
 function Game:init(level)
     self.current_level = level or 1
@@ -14,7 +15,11 @@ function Game:reset()
     Timer(self)
     self.objects = {}
     Level:load_level(tostring(self.current_level), self)
-    self.level_h = self.objects.tiles[1].cells_y*TILE_SIZE
+    local tiles = self:find_first("tiles")
+    if tiles then
+        self.level_w = tiles.cells_x*TILE_SIZE
+        self.level_h = tiles.cells_y*TILE_SIZE
+    end
 end
 
 function Game:update(dt)
