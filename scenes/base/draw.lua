@@ -9,7 +9,7 @@ local draw_order = {
 
 return function (Scene)
     function Scene:draw_objects()
-        local tiles = self.objects["tiles"][1]
+        local tiles = self:find_first("tiles")
         for _, group_name in ipairs(draw_order) do
             local objects = self.objects[group_name]
             if group_name == "tiles" then
